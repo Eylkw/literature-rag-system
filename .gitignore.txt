@@ -1,0 +1,19 @@
+# 密钥和环境配置
+.env
+
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 虚拟环境
+venv/
+.venv/
+
+# 日志、临时文件
+*.log
+tmp/
+
+# 数据库、向量库
+*.db
+vector_db/

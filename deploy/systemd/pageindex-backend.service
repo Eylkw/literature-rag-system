@@ -1,0 +1,18 @@
+[Unit]
+Description=PageIndex backend API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pyt/demo-cqh
+EnvironmentFile=-/home/pyt/demo-cqh/.env
+ExecStart=/home/pyt/venv/bin/gunicorn -c /home/pyt/demo-cqh/deploy/gunicorn.conf.py backend.wsgi:application
+Restart=always
+RestartSec=5
+User=pyt
+Group=pyt
+StandardOutput=append:/home/pyt/demo-cqh/logs/backend.log
+StandardError=append:/home/pyt/demo-cqh/logs/backend.err.log
+
+[Install]
+WantedBy=multi-user.target

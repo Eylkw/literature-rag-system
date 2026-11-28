@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "description": "PageIndex demo 的人工标注 Research 评测用例。每条用例用于检查召回、排序、误命中和证据来源。",
+  "cases": [
+    {
+      "case_id": "manual-digital-twin-2025-algorithm",
+      "title": "数字孪生智能算法白皮书应优先返回",
+      "query": "数字孪生 智能算法 自动化建模",
+      "expected": {
+        "doc_name_contains": "2025数字孪生与智能算法白皮书",
+        "max_rank": 3,
+        "required_sources": [
+          "page",
+          "structure",
+          "metadata"
+        ],
+        "must_include_terms": [
+          "数字孪生"
+        ]
+      },
+      "forbidden": [
+        {
+          "doc_name_contains": "宠物现象"
+        }
+      ],
+      "top_k": 5,
+      "tags": [
+        "recall",
+        "ranking",
+        "false_positive"
+      ]
+    },
+    {
+      "case_id": "manual-data-element-market",
+      "title": "数据要素市场查询应返回数据要素报告",
+      "query": "数据要素 全国一体化数据市场 高质量数据供给",
+      "expected": {
+        "doc_name_contains": "数据要素发展报告",
+        "max_rank": 3,
+        "required_sources": [
+          "page",
+          "structure",
+          "metadata"
+        ],
+        "must_include_terms": [
+          "数据"
+        ]
+      },
+      "forbidden": [
+        {
+          "doc_name_contains": "宠物现象"
+        }
+      ],
+      "top_k": 5,
+      "tags": [
+        "recall",
+        "ranking",
+        "false_positive"
+      ]
+    },
+    {
+      "case_id": "manual-ai-data-service-autonomous-driving",
+      "title": "AI 基础数据服务查询应返回对应白皮书",
+      "query": "人工智能基础数据服务 自动驾驶 数据标注",
+      "expected": {
+        "doc_name_contains": "人工智能基础数据服务白皮书",
+        "max_rank": 3,
+        "required_sources": [
+          "page",
+          "structure",
+          "metadata"
+        ],
+        "must_include_terms": [
+          "人工智能"
+        ]
+      },
+      "forbidden": [
+        {
+          "doc_name_contains": "宠物现象"
+        }
+      ],
+      "top_k": 5,
+      "tags": [
+        "recall",
+        "ranking",
+        "false_positive"
+      ]
+    },
+    {
+      "case_id": "manual-digital-talent-training",
+      "title": "数字人才培养查询应返回数字人才白皮书",
+      "query": "数字人才 培养 评估 技能",
+      "expected": {
+        "doc_name_contains": "2024数字人才白皮书",
+        "max_rank": 3,
+        "required_sources": [
+          "page",
+          "structure",
+          "metadata"
+        ],
+        "must_include_terms": [
+          "数字"
+        ]
+      },
+      "forbidden": [
+        {
+          "doc_name_contains": "宠物现象"
+        }
+      ],
+      "top_k": 5,
+      "tags": [
+        "recall",
+        "ranking",
+        "false_positive"
+      ]
+    },
+    {
+      "case_id": "manual-pet-economy-topic",
+      "title": "宠物经济查询不应被数据或 AI 白皮书淹没",
+      "query": "宠物经济 情感消费 携宠旅游",
+      "expected": {
+        "doc_name_contains": "宠物现象的经济地理学思考",
+        "max_rank": 3,
+        "required_sources": [
+          "page",
+          "structure",
+          "metadata"
+        ],
+        "must_include_terms": [
+          "宠物"
+        ]
+      },
+      "forbidden": [
+        {
+          "doc_name_contains": "人工智能基础数据服务白皮书"
+        },
+        {
+          "doc_name_contains": "数据要素发展报告"
+        }
+      ],
+      "top_k": 5,
+      "tags": [
+        "recall",
+        "ranking",
+        "false_positive"
+      ]
+    }
+  ]
+}

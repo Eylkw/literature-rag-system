@@ -1,0 +1,12 @@
+.git
+__pycache__/
+*.pyc
+.pytest_cache/
+workspace/_metadata.db-*
+workspace/_sessions.json
+workspace/_users.json
+workspace/_audit_log.jsonl
+workspace/_regression_evaluation_report.json
+uploads/*
+logs/*
+.env
